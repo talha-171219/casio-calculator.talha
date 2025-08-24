@@ -1,0 +1,93 @@
+:root{
+  /* Calculator body + panel */
+  --bg:#8c95a3;        /* বাইরের ব্যাকগ্রাউন্ড */
+  --panel:#aeb7c4;     /* ক্যালকুলেটর বডি */
+
+  /* Display */
+  --disp-bg:#eaf0e4;   /* স্ক্রিন ব্যাকগ্রাউন্ড */
+  --disp-fg:#222;      /* স্ক্রিন টেক্সট */
+
+  /* Text / Borders */
+  --fg:#111;
+  --border:#7a828e;
+
+  /* Buttons (similar to Casio look) */
+  --btn:#d6dbe2;
+  --btn-hover:#cbd2db;
+  --num-btn:#f5f6f8;
+  --op-btn:#7b90b5;
+  --op-fg:#fff;
+  --ok-btn:#4caf50;
+  --ok-fg:#fff;
+  --shift-bg:#fff6c9;
+  --shift-fg:#c79500;
+  --alpha-bg:#ffd6d6;
+  --alpha-fg:#c21807;
+  --warn:#f9b79c; /* AC / DEL এর মতো বোতাম */
+}
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--bg);
+  font-family:sans-serif;
+}
+
+.calculator{
+  width: 340px;
+  background:var(--panel);
+  border:2px solid var(--border);
+  border-radius:12px;
+  padding:10px;
+  box-shadow:0 6px 16px rgba(0,0,0,.25);
+}
+
+.brand{
+  font-size:12px;
+  opacity:.7;
+  margin-bottom:6px;
+  text-align:center;
+}
+
+.display{
+  background:var(--disp-bg);
+  border-radius:6px;
+  padding:6px 8px;
+  margin-bottom:8px;
+  border:1px solid #0005;
+  color:var(--disp-fg);
+  font-family:monospace;
+}
+
+#input{ font-size:14px; min-height:20px; }
+#output{ font-size:20px; text-align:right; }
+
+.row{
+  display:flex;
+  gap:6px;
+  margin-bottom:6px;
+  flex-wrap:wrap;
+}
+
+button{
+  flex:1;
+  padding:8px 0;
+  font-size:13px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  cursor:pointer;
+  background:var(--btn);
+  color:var(--fg);
+  min-width:35px;
+}
+
+button:hover{ background:var(--btn-hover); }
+button[data-op]{ background:var(--op-btn); color:var(--op-fg); }
+.ok{ background:var(--ok-btn); color:var(--ok-fg); }
+.wide{ flex:2; }
+.warn{ background:var(--warn); }
+.shift{ background:var(--shift-bg); color:var(--shift-fg); }
+.alpha{ background:var(--alpha-bg); color:var(--alpha-fg); }
